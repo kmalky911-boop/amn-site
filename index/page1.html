@@ -175,6 +175,48 @@
   100% { transform: translateY(0); }
 }
 
+/* صف هرمي */
+.leaders-pyramid-top {
+  display: grid;
+  grid-template-columns: 1fr;
+  max-width: 320px;
+  margin: 0 auto 24px;
+}
+
+.leaders-pyramid-bottom {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(260px, 1fr));
+  gap: 24px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* شبكة هرم القيادة */
+.command-pyramid {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: grid;
+  gap: 26px;
+}
+
+.p-row-1,
+.p-row-2,
+.p-row-3,
+.p-row-4 {
+  display: grid;
+  justify-content: center;
+  gap: 24px;
+}
+
+.p-row-1 { grid-template-columns: 280px; }
+
+.p-row-2 { grid-template-columns: repeat(2, 280px); }
+
+.p-row-3 { grid-template-columns: repeat(3, 280px); }
+
+.p-row-4 { grid-template-columns: 280px; }
+
+
   </style>
 </head>
 
@@ -189,16 +231,24 @@
     <img src="امن المنشات متحرك.gif" alt="شعار" class="main-logo">
     <h1>قيادة قوات أمن المنشآت</h1>
 
-<section class="leaders-group">
+    <section class="leaders-group">
 
-  <h2 class="group-title">القيادة العليا</h2>
+  <!-- القائد لحاله -->
+  <h2 class="group-title">القائد</h2>
   <div class="leaders">
     <div class="leader-card">
       <h3>قائد أمن المنشآت</h3>
       <p>سلطان الهاجري</p>
       <p>H-001</p>
     </div>
+  </div>
 
+<h2 class="group-title">مساعدين القائد</h2>
+
+<div class="command-pyramid">
+
+  <!-- قمة الهرم -->
+  <div class="p-row-1">
     <div class="leader-card">
       <h3>نائب قائد أمن المنشآت</h3>
       <p>أحمد عبدالله</p>
@@ -206,8 +256,8 @@
     </div>
   </div>
 
-  <h2 class="group-title"></h2>
-  <div class="leaders">
+  <!-- الصف الثاني -->
+  <div class="p-row-2">
     <div class="leader-card">
       <h3>مساعد قائد أمن المنشآت</h3>
       <p>ليث الشمري</p>
@@ -221,8 +271,8 @@
     </div>
   </div>
 
-  <h2 class="group-title"></h2>
-  <div class="leaders">
+  <!-- الصف الثالث -->
+  <div class="p-row-3">
     <div class="leader-card">
       <h3>نائب مساعد قائد أمن المنشآت</h3>
       <p>سهم الشمري</p>
@@ -241,6 +291,19 @@
       <p>H-007</p>
     </div>
   </div>
+
+  <!-- قاعدة الهرم -->
+  <div class="p-row-4">
+    <div class="leader-card">
+      <h3>نائب مساعد قائد أمن المنشآت</h3>
+      <p>سطام الشمري</p>
+      <p>H-008</p>
+    </div>
+  </div>
+
+</div>
+
+
 
 </section>
 
