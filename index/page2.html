@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الدليل الشامل | قوات أمن المنشآت</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    repeating-linear-gradient(to right, rgba(255,255,255,0.04) 0, rgba(255,255,255,0.04) 1px, transparent 1px, transparent 60px),
+    repeating-linear-gradient(to bottom, rgba(255,255,255,0.04) 0, rgba(255,255,255,0.04) 1px, transparent 1px, transparent 60px),
+    radial-gradient(circle at top right, #1b5e20, #0d3b26 60%, #071f17);
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* زر الرجوع */
+.back-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 10px 18px;
+  border: 2px solid rgba(255,255,255,0.85);
+  border-radius: 14px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+  z-index: 999;
+}
+
+.back-btn:hover {
+  background: rgba(255,255,255,0.18);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+/* خلفيات */
+#particles {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.35), rgba(0,0,0,0.65));
+  z-index: 0;
+}
+
+/* محتوى عام */
+.page {
+  position: relative;
+  z-index: 1;
+  padding: 140px 20px 120px;
+}
+
+/* العنوان */
+.guide-header {
+  max-width: 900px;
+  margin: 0 auto 80px;
+  text-align: center;
+}
+
+.guide-header h1 {
+  font-size: clamp(2.6rem, 5vw, 3.8rem);
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+/* كروت */
+.card {
+  max-width: 900px;
+  margin: 0 auto 70px;
+  padding: 36px 32px;
+  border-radius: 22px;
+  border: 2px solid rgba(255,255,255,0.35);
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(12px);
+}
+
+.card h2 {
+  margin: 0 0 20px;
+  font-size: 1.7rem;
+  font-weight: 800;
+}
+
+.card p {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 2;
+}
+
+/* المهام */
+.tasks {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.tasks h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 50px;
+}
+
+.shift-card {
+  margin-bottom: 35px;
+  padding: 32px 28px;
+  border-radius: 22px;
+  border: 2px solid rgba(255,255,255,0.35);
+  background: rgba(255,255,255,0.07);
+  backdrop-filter: blur(12px);
+  text-align: right;
+  transition: all 0.35s ease;
+}
+
+.shift-card:hover {
+  transform: translateY(-6px);
+  background: rgba(255,255,255,0.14);
+}
+
+.shift-card h3 {
+  margin: 0 0 16px;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.shift-card p {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 2;
+}
+
+/* مساحة سفلية */
+.footer-space {
+  height: 120px;
+}
+
+/* ===== قائمة F6 ===== */
+.f6-section {
+  max-width: 1000px;
+  margin: 90px auto 0;
+  text-align: center;
+}
+
+.f6-box {
+  background: rgba(255,255,255,0.06);
+  border-radius: 22px;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+}
+
+/* الشريط العلوي (المقطع) */
+.f6-header {
+  width: 100%;
+  padding: 18px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  background: rgba(0,0,0,0.4);
+  border-bottom: 1px solid rgba(255,255,255,0.18);
+}
+
+/* محتوى الجدول */
+.f6-content {
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  gap: 20px;
+  padding: 26px;
+}
+
+/* مكان الفيديو */
+.video-placeholder {
+  height: 180px;
+  border-radius: 16px;
+  border: 2px dashed rgba(255,255,255,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+
+/* معلومات جانبية */
+.f6-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.05);
+  border-radius: 16px;
+  font-weight: 700;
+}
+
+/* استجابة للجوال */
+@media (max-width: 768px) {
+  .f6-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== آلية استلام أمن 1 و أمن 2 ===== */
+.SC-section {
+  max-width: 1000px;
+  margin: 90px auto 0;
+  text-align: center;
+}
+
+.SC-box {
+  background: rgba(255,255,255,0.06);
+  border-radius: 22px;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+}
+
+/* الشريط العلوي (المقطع) */
+.SC-header {
+  width: 100%;
+  padding: 18px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  background: rgba(0,0,0,0.4);
+  border-bottom: 1px solid rgba(255,255,255,0.18);
+}
+
+/* محتوى الجدول */
+.SC-content {
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  gap: 20px;
+  padding: 26px;
+}
+
+/* مكان الفيديو */
+.video-placeholder {
+  height: 180px;
+  border-radius: 16px;
+  border: 2px dashed rgba(255,255,255,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+
+/* معلومات جانبية */
+.SC-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.05);
+  border-radius: 16px;
+  font-weight: 700;
+}
+
+.info-box{
+  background:rgba(255,255,255,0.10); /* أفتح شوي */
+  border-right:5px solid #e6c97a;
+  border-radius:14px;
+  padding:22px 26px;
+  margin:30px auto;
+  max-width:1000px;
+  box-shadow:0 18px 40px rgba(0,0,0,.45);
+}
+
+.info-box h2{
+  margin:0 0 18px;
+  font-size:1.45rem;
+  font-weight:800;
+  color:#ffffff; /* أبيض صريح */
+  text-shadow:0 2px 10px rgba(0,0,0,.6);
+}
+
+.info-list{
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+
+.info-list li{
+  padding:12px 0;
+  border-bottom:1px dashed rgba(255,255,255,.35);
+  line-height:1.9;
+  font-size:1.05rem;
+  color:#f5f5f5; /* نص أوضح */
+}
+
+.info-list li:last-child{
+  border-bottom:none;
+}
+
+.info-list strong{
+  color:#ffd966; /* تباين عالي للوقت */
+  font-weight:800;
+}
+
+
+/* استجابة للجوال */
+@media (max-width: 768px) {
+  .SC-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+.info-box{
+  background:#1f2f26; /* لون ثابت غير شفاف */
+  border-right:6px solid #f1d88a;
+  border-radius:16px;
+  padding:28px 32px;
+  margin:30px auto;
+  max-width:1000px;
+  box-shadow:0 22px 50px rgba(0,0,0,.6);
+}
+
+.info-box h2{
+  margin:0 0 22px;
+  font-size:1.6rem;
+  font-weight:900;
+  color:#ffffff; /* أبيض صريح */
+}
+
+.info-list li{
+  padding:18px 0;
+  border-bottom:1px solid #ffffff33;
+  line-height:2.1;
+  font-size:1.18rem;
+  font-weight:700;
+  color:#ffffff; /* أبيض صريح */
+}
+
+.info-list li:last-child{
+  border-bottom:none;
+}
+
+.info-list strong{
+  display:block;
+  margin-bottom:8px;
+  font-size:1.25rem;
+  font-weight:900;
+  color:#ffe08a; /* ذهبي واضح */
+}
+
+.info-list span{
+  display:block;
+  margin-top:8px;
+  font-weight:900;
+  color:#ff4d4d; /* أحمر واضح */
+}
+
+/* زر وضع القراءة */
+.reading-btn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 2000;
+  background: #ffffff;
+  color: #145c3a;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+}
+
+/* ===== وضع القراءة ===== */
+body.reading-mode {
+  background: #0f1f18 !important;
+  color: #ffffff !important;
+  overflow-y: auto;
+}
+
+/* إيقاف المؤثرات */
+body.reading-mode canvas,
+body.reading-mode .overlay {
+  display: none !important;
+}
+
+/* توضيح النصوص */
+body.reading-mode h1,
+body.reading-mode h2,
+body.reading-mode h3 {
+  color: #ffffff;
+  text-shadow: none;
+}
+
+body.reading-mode p,
+body.reading-mode li,
+body.reading-mode div {
+  color: #f5f5f5;
+  opacity: 1 !important;
+  font-size: 1.1rem;
+  line-height: 2;
+  font-weight: 500;
+}
+
+/* الكروت / الجداول */
+body.reading-mode .box,
+body.reading-mode .card,
+body.reading-mode table {
+  background: #162d24 !important;
+  box-shadow: none;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+.guide-section {
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 0 20px;
+}
+
+.guide-section h2 {
+  font-size: 2.2rem;
+  margin-bottom: 30px;
+  color: #ffffff;
+}
+
+.guide-box {
+  background: rgba(20, 40, 32, 0.95);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 22px;
+}
+
+.guide-box h3 {
+  margin-bottom: 12px;
+  color: #ffffff;
+}
+
+.guide-box p,
+.guide-box li {
+  color: #f5f5f5;
+  font-size: 1.05rem;
+  line-height: 2;
+}
+
+.note-box {
+  margin-top: 10px;
+  padding: 14px;
+  background: #10261f;
+  border-right: 4px solid #c9a44a;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+/* ===== توحيد وضوح كل الصناديق مثل كروت المهام ===== */
+
+.card,
+.shift-card,
+.leader-card,
+.guide-box,
+.info-box {
+  background: rgba(255,255,255,0.14) !important;
+  border: 2px solid rgba(255,255,255,0.45) !important;
+  backdrop-filter: blur(10px);
+}
+
+/* العناوين داخل الصناديق */
+.card h2,
+.shift-card h3,
+.leader-card h3,
+.guide-box h3,
+.info-box h2 {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+/* النصوص */
+.card p,
+.shift-card p,
+.leader-card p,
+.guide-box p,
+.guide-box li,
+.info-list li {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  font-weight: 600;
+}
+
+.map-placeholder {
+  height: 520px;
+  border-radius: 14px;
+  border: 2px dashed rgba(255,255,255,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: rgba(0,0,0,0.25);
+}
+
+.map-img {
+  width: 100%;
+  border-radius: 14px;
+  border: 2px solid rgba(255,255,255,0.25);
+}
+
+.map-img {
+  width: 100%;
+  border-radius: 14px;
+  border: 2px solid rgba(255,255,255,0.25);
+  cursor: zoom-in;
+  transition: transform .25s ease;
+}
+
+.map-img:hover {
+  transform: scale(1.02);
+}
+
+/* ===== fullscreen viewer ===== */
+
+.map-viewer {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.92);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.map-viewer img {
+  max-width: 95%;
+  max-height: 95%;
+  border-radius: 12px;
+  box-shadow: 0 0 40px rgba(0,0,0,.8);
+}
+
+.map-close {
+  position: absolute;
+  top: 25px;
+  right: 30px;
+  font-size: 32px;
+  font-weight: 900;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* ===== الأكواد الموحدة ===== */
+.codes-section{
+  max-width: 1000px;
+  margin: 90px auto 0;
+  text-align: center;
+}
+
+.codes-box{
+  margin-top: 22px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 22px;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+.codes-head{
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 12px;
+  padding: 18px 22px;
+  font-weight: 900;
+  font-size: 1.05rem;
+  background: rgba(0,0,0,0.38);
+  border-bottom: 1px solid rgba(255,255,255,0.14);
+  text-align: center;
+}
+
+.codes-body{
+  padding: 18px;
+}
+
+.codes-row{
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 14px;
+  border-radius: 16px;
+  background: rgba(0,0,0,0.18);
+  border: 1px solid rgba(255,255,255,0.10);
+  margin-bottom: 12px;
+  text-align: right;
+}
+
+.codes-row:hover{
+  background: rgba(255,255,255,0.08);
+}
+
+.code-tag{
+  text-align: center;
+  font-weight: 900;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.07);
+  color: #ffffff;
+}
+
+.code-meaning{
+  font-weight: 800;
+  color: #ffffff;          /* وضوح تام */
+  opacity: 1;              /* بدون شفاف */
+  line-height: 1.9;
+  font-size: 1.05rem;
+}
+
+.codes-split{
+  margin: 22px 6px 16px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-weight: 900;
+  background: rgba(255,255,255,0.08);
+  border: 1px dashed rgba(255,255,255,0.22);
+  color: #ffe08a;
+}
+
+/* للجوال */
+@media (max-width: 768px){
+  .codes-head, .codes-row{
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .code-meaning{ text-align: center; }
+}
+
+
+</style>
+</head>
+
+<body>
+
+<a href="index.html" class="back-btn">← رجوع</a>
+
+<canvas id="particles"></canvas>
+<div class="overlay"></div>
+
+<div class="page">
+
+  <section class="guide-header">
+    <h1>الدليل الشامل<br>قوات أمن المنشآت</h1>
+  </section>
+
+  <section class="card">
+    <h2>تعريف قطاع أمن المنشآت</h2>
+    <p>
+      تقوم قوات أمن المنشآت بمهام حددت لها لتوفير الأمن والحماية
+      للميناء والمنشآت الحكومية، وهم المسؤولون عن الميناء البحري
+      بشكل كامل، وحمايته، وردع المهربين داخله.
+    </p>
+  </section>
+
+  <section class="tasks">
+    <h2>مهام قوات أمن المنشآت</h2>
+
+    <div class="shift-card">
+      <h3>الشفت الصباحي</h3>
+      <p>
+        توفير الأمن والحماية داخل الميناء، وردع المهربين،
+        وتنظيم المركبات الداخلة إلى الميناء، وتفتيشها
+        وفق الأنظمة والتعليمات.
+      </p>
+    </div>
+
+    <div class="shift-card">
+      <h3>الشفت المسائي</h3>
+      <p>
+        الاستلام في لوس، والمباشرة في السرقات،
+        والتعامل مع المجرمين، والحفاظ على الأمن
+        والسلامة.
+      </p>
+    </div>
+  </section>
+
+  <section class="f6-section">
+  <h2 class="section-title">قائمة الـ F6</h2>
+
+  <div class="f6-box">
+    <div class="f6-header">المقطع</div>
+
+    <div class="f6-content">
+      <div class="video-placeholder">
+        سيتم إضافة المقطع هنا
+      </div>
+
+      <div class="f6-info">
+       شرح استخدام قائمه ال F6
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="SC-section">
+  <h2 class="section-title">آلية استلام أمن 1 و أمن 2</h2>
+
+  <div class="SC-box">
+    <div class="SC-header">المقطع  |  المحظورات</div>
+
+    <div class="SC-content large-video">
+      <div class="video-placeholder big">
+        سيتم إضافة المقطع هنا
+      </div>
+
+      <div class="SC-info">
+        <br>محظورات الميناء
+      <br>( جميع الاسلحه - الستره المضاده للرصاص -تعبئة طلقات - خوذه - خمر - شدات افيون - عدات السرقة جميعها )
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<section class="codes-section">
+  <h2 class="section-title">الأكواد الموحدة (البروتوكول)</h2>
+
+  <div class="codes-box">
+    <div class="codes-head">
+      <div>البروتوكول</div>
+      <div>المعنى</div>
+    </div>
+
+    <div class="codes-body">
+      <div class="codes-row">
+        <div class="code-tag">Code 1</div>
+        <div class="code-meaning">الوضع أمن</div>
+      </div>
+
+      <div class="codes-row">
+        <div class="code-tag">Code 2</div>
+        <div class="code-meaning">محتاج وحدة نقل</div>
+      </div>
+
+      <div class="codes-row">
+        <div class="code-tag">Code 3</div>
+        <div class="code-meaning">أحتاج دورية احتياطية</div>
+      </div>
+
+      <div class="codes-row">
+        <div class="code-tag">Code 4</div>
+        <div class="code-meaning">عملية إجرامية أمامي واحتاج دعم</div>
+      </div>
+
+      <div class="codes-row">
+        <div class="code-tag">Code 5</div>
+        <div class="code-meaning">مواطنين مصابين</div>
+      </div>
+
+      <div class="codes-row">
+        <div class="code-tag">Code 6</div>
+        <div class="code-meaning">عسكري أو ميكانيكي أو مسعف مصاب</div>
+      </div>
+
+      <div class="codes-row">
+        <div class="code-tag">Code 7</div>
+        <div class="code-meaning">غفوه أو تعامل مع مواطن</div>
+      </div>
+
+      <div class="codes-row">
+        <div class="code-tag">Code 8</div>
+        <div class="code-meaning">مهرب أمامي</div>
+      </div>
+
+      <div class="codes-row">
+        <div class="code-tag">Code 9</div>
+        <div class="code-meaning">الدخول للموجه</div>
+      </div>
+
+      <div class="codes-split">الحالات</div>
+
+      <div class="codes-row">
+        <div class="code-tag">حالة 1</div>
+        <div class="code-meaning">هروب من تفتيش</div>
+      </div>
+
+      <div class="codes-row">
+        <div class="code-tag">حالة 2</div>
+        <div class="code-meaning">احتاج اكل يسقط</div>
+      </div>
+
+      <div class="codes-row">
+        <div class="code-tag">حالة 3</div>
+        <div class="code-meaning">اطلاق نار</div>
+      </div>
+
+      <div class="codes-row">
+        <div class="code-tag">حالة 60</div>
+        <div class="code-meaning">بوت</div>
+      </div>
+
+      <div class="codes-row">
+        <div class="code-tag">حالة 70</div>
+        <div class="code-meaning">قلتش</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- مواعيد هامة -->
+<div class="info-box">
+  <h2>مواعيد هامة في قطاع أمن المنشآت</h2>
+
+  <ul class="info-list">
+    <li>موعد افتتاح الميناء في تمام الساعة <strong>6:00 ص</strong></li>
+    <li>موعد إغلاق بوابة دخول الميناء في تمام الساعة <strong>5:00 م</strong></li>
+    <li>موعد إخلاء المواطنين في تمام الساعة <strong>5:30 م</strong></li>
+    <li>موعد إغلاق الميناء في تمام الساعة <strong>6:00 م</strong></li>
+    <li>موعد الاصطفاف الصباحي قبل افتتاح الميناء في تمام الساعة <strong>2:30 ص</strong> كحد أقصى</li>
+  </ul>
+</div>
+
+<div class="info-box">
+  <h2>التعامل مع المواطنين</h2>
+
+  <ul class="info-list">
+    <li>
+      <strong>أسلوب التعامل:</strong><br>
+      يجب أن يكون أسلوب العساكر مع المواطنين بكل احترام وبدون أي تكبر،
+      فالمواطن له كامل حقوقه ويجب الالتزام بها.
+    </li>
+
+    <li>
+      <strong>طلب الهوية:</strong><br>
+      بإمكانك طلب الهوية من المواطن ليقدمها لك، أو سحبها منه عبر
+      <strong>قائمة F6 → التعامل مع الأفراد → طلب الهوية</strong>.<br>
+      <span style="color:#ffb3b3;font-weight:700">
+        يمنع سحب الهوية دون علم المواطن.
+      </span>
+    </li>
+
+    <li>
+      <strong>التفتيش:</strong><br>
+      يجب إخبار المواطن بسبب التفتيش، ثم يتم تفتيشه عبر
+      <strong>قائمة F6 → التعامل مع الأفراد → تفتيش</strong>.<br>
+      <span style="color:#ffb3b3;font-weight:700">
+        يمنع التفتيش دون علم المواطن أو من الأمام.
+      </span>
+    </li>
+  </ul>
+</div>
+
+<section class="guide-section">
+  <h2>السجن والتوقيف</h2>
+
+  <div class="guide-box">
+    <h3>التقييد</h3>
+    <p>
+      يتم تقييد المتهم عن طريق:
+    </p>
+    <ul>
+      <li>الضغط المطوّل على زر <strong>E</strong> لمدة <strong>3 ثواني</strong>.</li>
+      <li>أو عبر القائمة: <strong>F6 → التعامل مع الأفراد → تقييد</strong>.</li>
+    </ul>
+  </div>
+
+  <div class="guide-box">
+    <h3>نقل المتهم إلى المركز</h3>
+    <p>
+      بعد ثبوت التهمة على الشخص، يتم نقله إلى المركز باتباع الخطوات التالية:
+    </p>
+    <ul>
+      <li>استخدام: <strong>F6 → التعامل مع الأفراد → اقتياد الشخص بالقوة</strong>.</li>
+      <li>التوجه إلى باب المركبة الخلفي.</li>
+      <li>التأكد من فتح الباب.</li>
+      <li>إدخال المتهم إلى المركبة عبر <strong>F6</strong>.</li>
+    </ul>
+  </div>
+
+  <div class="guide-box">
+    <h3>تحرير المخالفات</h3>
+    <p>
+      بعد الوصول إلى المركز يتم تنفيذ التالي:
+    </p>
+    <ul>
+      <li>تحرير المخالفات بحد أقصى <strong>مخالفتين</strong> عبر:
+        <br><strong>F6 → التعامل مع الأفراد → المخالفات</strong>
+      </li>
+    </ul>
+  </div>
+
+  <div class="guide-box">
+    <h3>السجن</h3>
+    <p>
+      بعد الانتهاء من جميع الخطوات السابقة، يتم سجن المتهم عبر:
+    </p>
+    <ul>
+      <li><strong>F6 → التعامل مع الأفراد → السجن</strong></li>
+      <li>مع الالتزام الكامل بـ <strong>جدول التهم</strong>.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="guide-section">
+  <h2>التعامل مع المركبات</h2>
+
+  <div class="guide-box">
+    <h3>الاستعلام عن المركبة</h3>
+    <p>
+      في حال الاشتباه بأن المركبة <strong>مسروقة</strong>، يمكن الاستعلام عنها باتباع التالي:
+    </p>
+    <ul>
+      <li>الاقتراب من المركبة محل الاشتباه.</li>
+      <li>استخدام القائمة:
+        <br><strong>F6 → التعامل مع المركبات → معلومات المركبة</strong>
+      </li>
+      <li>يجب التأكد من الوقوف <strong>قريبًا من المركبة</strong> ليتم الاستعلام بشكل صحيح.</li>
+    </ul>
+  </div>
+
+  <div class="guide-box">
+    <h3>كسر قفل المركبة</h3>
+    <p>
+      يُسمح بكسر قفل المركبة في الحالات التالية:
+    </p>
+    <ul>
+      <li>إذا كانت المركبة <strong>تعيق حركة السير</strong>.</li>
+      <li>في حال <strong>الوقوف الخاطئ داخل الميناء</strong>.</li>
+    </ul>
+
+    <p>طريقة التنفيذ:</p>
+    <ul>
+      <li>
+        استخدام:
+        <br><strong>F6 → التعامل مع المركبات → كسر قفل المركبة</strong>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="guide-section">
+  <h2>تفتيش البوابات</h2>
+
+  <div class="guide-box">
+    <p>
+      بعد إعلان <strong>افتتاح الميناء</strong> من قبل العمليات، يجب على
+      <strong>وحدات أمن 1</strong> الاستعداد التام للتعامل مع المواطنين
+      وتنفيذ إجراءات التفتيش وفق البروتوكولات المعتمدة.
+    </p>
+  </div>
+
+  <div class="guide-box">
+    <h3>بروتوكولات التفتيش</h3>
+
+    <ol>
+      <li>
+        يتم <strong>إنزال المواطن من المركبة</strong> بشكل نظامي.
+      </li>
+
+      <li>
+        سؤال المواطن في حال امتلاكه <strong>بطاقة راعي</strong>، ويجب:
+        <ul>
+          <li>إظهار البطاقة لرجال الأمن.</li>
+          <li>التأكد من صحتها قبل المتابعة.</li>
+        </ul>
+      </li>
+
+      <li>
+        يتم <strong>تفتيش حقيبة الشخص</strong> والتأكد من خلوها من أي
+        <strong>ممنوعات</strong>.
+      </li>
+
+      <li>
+        يتم <strong>تفتيش المركبة</strong> والتأكد من حمولتها باستخدام:
+        <br>
+        <strong>زر L (عضلة L)</strong>
+        <ul>
+          <li>في حال كانت المركبة <strong>شاحنة</strong>، يجب التأكد من:
+            <ul>
+              <li>حمولة رأس الشاحنة.</li>
+              <li>حمولة المقطورة.</li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+
+      <li>
+        يتم إعطاء المواطن <strong>رسوم دخول الميناء</strong> حسب حمولة مركبته:
+        <ul>
+          <li>في حال وجود <strong>حمولة زائدة</strong> يتم إعطاء
+            <strong>غرامة حمل باليد</strong>.</li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+
+  <div class="guide-box warning-box">
+    <h3>تنبيهات هامة</h3>
+    <ul>
+      <li>
+        <strong>يمنع</strong> إعطاء أصحاب الحمولات
+        <strong>40 كج</strong> غرامة حمل باليد، ويُسمح بدخولهم الميناء
+        <strong>برسوم المركبة فقط</strong>.
+      </li>
+      <li>
+        <strong>أصحاب الرواعي معفيون</strong> من رسوم دخول الميناء.
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="guide-section">
+  <h2>مخالفات دخول الميناء</h2>
+
+  <div class="guide-box">
+    <p>
+      توجد مخالفات تمنع المواطنين من دخول الميناء، ويجب على رجال
+      <strong>قوات أمن المنشآت</strong> الالتزام بتطبيقها دون استثناء.
+    </p>
+  </div>
+
+  <div class="guide-box">
+    <h3>المخالفات المانعة للدخول</h3>
+
+    <ol>
+      <li>
+        <strong>يمنع دخول أكثر من شخص واحد</strong> في مركبة واحدة.
+      </li>
+
+      <li>
+        في حال كان المواطن بحوزته <strong>سلاح ناري أو سلاح أبيض</strong>:
+        <ul>
+          <li>يتم إعطاء المواطن خيارين:</li>
+          <li>مغادرة الميناء فورًا.</li>
+          <li>أو سحب السلاح والسماح له بالدخول.</li>
+        </ul>
+      </li>
+
+      <li>
+        يمنع دخول الميناء بلبس <strong>غير مخصص للعمل</strong> أو بلبس:
+        <ul>
+          <li>الدرع</li>
+          <li>القناع</li>
+          <li>
+            <strong>يُستثنى أصحاب المتاجر</strong> من المنع،
+            مع <strong>منع لبس الدرع والقناع</strong>.
+          </li>
+        </ul>
+      </li>
+
+      <li>
+        يمنع دخول الميناء بحمولات <strong>مخالفة</strong>، مثل:
+        <ul>
+          <li>قلص صغير ومركب عليه 2 فان (120 كج).</li>
+          <li>قلص كبير ومركب عليه شاحنتين (520 كج).</li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+
+  <div class="guide-box warning-box">
+    <h3>تنبيهات هامة</h3>
+    <ul>
+      <li>
+        <strong>يمنع</strong> إعطاء أصحاب حمولات
+        <strong>40 كج</strong> غرامة حمل باليد،
+        ويُسمح بدخولهم الميناء <strong>برسوم المركبة فقط</strong>.
+      </li>
+
+      <li>
+        <strong>يمنع مصادرة الحمولات الزائدة</strong>، ويتم إعطاء المواطن خيارين:
+        <ul>
+          <li>إعطاؤه غرامة حمل باليد.</li>
+          <li>أو التخلص من الحمولة خارج الميناء.</li>
+        </ul>
+      </li>
+
+      <li>
+        يتم <strong>مصادرة جميع الممنوعات</strong>، وتشمل على سبيل المثال:
+        <ul>
+          <li>الكشاف</li>
+          <li>تعبئة الطلقات</li>
+          <li>الستر</li>
+          <li>السلحفاة</li>
+          <li>القرش</li>
+          <li>المخدرات بجميع أنواعها</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="guide-section">
+  <h2>تفتيش الخروج</h2>
+
+  <div class="guide-box">
+    <p>
+      يجب على <strong>وحدات أمن 2</strong> الاستعداد التام للتعامل مع
+      المواطنين <strong>المغادرين من الميناء</strong>، وتطبيق إجراءات
+      التفتيش وفق البروتوكولات المعتمدة.
+    </p>
+  </div>
+
+  <div class="guide-box">
+    <h3>بروتوكولات التفتيش</h3>
+
+    <ol>
+      <li>
+        يتم <strong>إنزال المواطن من المركبة</strong> بشكل نظامي.
+      </li>
+
+      <li>
+        يتم <strong>تفتيش حقيبة الشخص</strong> والتأكد من عدم وجود
+        أي <strong>ممنوعات</strong>.
+      </li>
+
+      <li>
+        يتم <strong>تفتيش حقيبة المركبة</strong> والتأكد من حمولتها عن طريق:
+        <br>
+        <strong>زر L (عضلة L)</strong>
+        <ul>
+          <li>
+            في حال كانت المركبة <strong>شاحنة</strong>، يجب التأكد من:
+            <ul>
+              <li>حمولة رأس الشاحنة.</li>
+              <li>حمولة المقطورة.</li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+
+      <li>
+        يتم التأكد من أن المواطن قد <strong>سدد جميع مخالفاته</strong> عبر:
+        <br>
+        <strong>F6 - التعامل مع الأفراد - إدارة المخالفات غير المدفوعة</strong>
+        <ul>
+          <li>
+            في حال <strong>رفض المواطن تسديد المخالفات</strong>،
+            يتم <strong>سجن المواطن لمدة 10 أشهر</strong>
+            بتهمة <strong>عدم الانصياع</strong>.
+          </li>
+        </ul>
+      </li>
+
+      <li>
+        في حال <strong>هروب المواطن</strong> من نقطة التفتيش:
+        <ul>
+          <li>يتم توجيه البلاغ إلى <strong>بوابة الخروج (أمن 2)</strong>.</li>
+          <li>وفي حال الدخول يتم التعميم على <strong>بوابة الدخول (أمن 1)</strong>.</li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="guide-section">
+  <h2>الدوريات الحرة</h2>
+
+  <div class="guide-box">
+    <h3>تعريف الدوريات الحرة</h3>
+    <p>
+      الدوريات الحرة هم المسؤولون عن <strong>حفظ النظام داخل مناطق العمل في الميناء</strong>،
+      والتعامل مع كل من <strong>يزعزع أمن الميناء</strong> أو <strong>يخالف الأنظمة</strong>
+      أو يحاول <strong>تهريب الممنوعات</strong>.
+    </p>
+  </div>
+
+  <div class="guide-box">
+    <h3>مهام الدوريات الحرة</h3>
+
+    <ol>
+      <li>
+        يجب <strong>الإبلاغ عبر الراديو</strong> في حال رصد مهرب،
+        مع ذكر <strong>الموقع بشكل واضح</strong>.
+        <br>
+        مثال:
+        <br>
+        <strong>
+          ( من حرة 1 إلى العمليات، تم رصد كود 8 في التاء 5 )
+        </strong>
+      </li>
+
+      <li>
+        <strong>يمنع مقاومة أكثر من شخصين</strong> في حال كانوا يحملون أسلحة،
+        ويجب <strong>طلب الدعم فوراً</strong>.
+        <br>
+        مثال:
+        <br>
+        <strong>
+          ( من حرة 1 إلى العمليات، أحتاج دعم في التاء 5 )
+        </strong>
+      </li>
+
+      <li>
+        في حال <strong>إسقاط مجرم</strong>،
+        يجب <strong>إكمال السيناريو معه</strong> حتى
+        <strong>لحظة السجن</strong> دون انقطاع.
+      </li>
+
+      <li>
+        يسمح بـ <strong>مصادرة جميع الممنوعات</strong>،
+        ووضع <strong>تعهدات على الأسلحة</strong> داخل وخارج الميناء،
+        بشرط أن يتم ذلك فقط في:
+        <ul>
+          <li>المراكز الأمنية</li>
+          <li>كشك السجن</li>
+        </ul>
+      </li>
+
+      <li>
+        يجب <strong>الالتزام بالأنظمة المرورية</strong> داخل وخارج الميناء،
+        ويُستثنى من ذلك <strong>حالات المطاردة فقط</strong> مع:
+        <ul>
+          <li>تشغيل السفاتي</li>
+          <li>
+            العلم بأن <strong>السرعة القصوى داخل الميناء هي 60 كم</strong>
+          </li>
+        </ul>
+      </li>
+
+      <li>
+        التأكد من أن <strong>المركبات متوقفة بشكل صحيح</strong>
+        داخل مناطق العمل.
+        <br>
+        <strong>يسمح بحجز المركبة</strong> بعد:
+        <ul>
+          <li>تنبيه صاحب المركبة</li>
+          <li>إعطائه مخالفة وقوف خاطئ</li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="guide-section">
+  <h2>محظورات الدوريات الحرة</h2>
+
+  <div class="guide-box danger">
+    <ol>
+      <li>
+        <strong>يمنع الترصد بأي طريقة كانت</strong>،
+        وفي حال ثبت الترصد بأي شكل من الأشكال
+        سيتم <strong>محاسبة العسكري من قبل الشرطة العسكرية</strong>
+        دون استثناء.
+      </li>
+
+      <li>
+        <strong>يمنع استعمال المركبة كسلاح</strong>
+        عند محاولة استيقاف المهرب،
+        ويجب الالتزام بوسائل الإيقاف النظامية فقط.
+      </li>
+    </ol>
+  </div>
+
+  <div class="guide-box">
+    <h3>طريقة التعامل مع المهربين</h3>
+
+    <ol>
+      <li>
+        في حال كان المهرب <strong>أعزل ( لا يحمل سلاح )</strong>،
+        يجب استخدام:
+        <ul>
+          <li>التيزر</li>
+          <li>أو <strong>SHIFT + G</strong></li>
+        </ul>
+        <strong>ويمنع منعًا باتًا</strong> استخدام الحركة
+        أمام شخص <strong>يحمل سلاح</strong>.
+      </li>
+
+      <li>
+        في حال <strong>قفز المهرب إلى البحر</strong>،
+        يتم <strong>إسقاط البلاغ عنه فورًا</strong>
+        ولا يتم استكمال السيناريو.
+      </li>
+
+      <li>
+        يحق للعسكري <strong>إسقاط المهرب</strong>
+        في حال <strong>قام بإخراج سلاحه</strong>
+        أو محاولة استخدامه.
+      </li>
+
+      <li>
+        في حال <strong>أطلق المهرب النار من القارب في البحر</strong>،
+        يحق للعسكري <strong>الرد بالمثل</strong>
+        وإسقاط المهرب حفاظًا على السلامة.
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="guide-section">
+  <h2>المسميات الميدانية</h2>
+
+  <div class="guide-box">
+    <p>
+      يتم اعتماد المسميات الميدانية أثناء المباشرة حسب الرتبة
+      ومكان العمل (داخل أو خارج الميناء) وفق الآتي:
+    </p>
+  </div>
+
+  <div class="guide-box">
+    <h3>من رتبة جندي إلى وكيل رقيب</h3>
+    <ul>
+      <li>
+        <strong>داخل الميناء:</strong>
+        المسمى الميداني <strong>(حرة)</strong><br>
+        مثال: <strong>حُرّة 1 | H-400</strong>
+      </li>
+      <li>
+        <strong>خارج الميناء:</strong>
+        المسمى الميداني <strong>(ساهر)</strong><br>
+        مثال: <strong>ساهر 1 | H-400</strong>
+      </li>
+    </ul>
+  </div>
+
+  <div class="guide-box">
+    <h3>من رتبة رقيب إلى رئيس رقباء</h3>
+    <p>
+      المسمى الميداني <strong>(سهم)</strong><br>
+      مثال: <strong>سهم 1 | H-200</strong>
+    </p>
+    <p class="note">
+      ملاحظة: المسمى الميداني لهذه الرتب
+      <strong>موحد داخل وخارج الميناء </strong>
+      بإسم <strong>(سهم)</strong>.
+    </p>
+    <p class="note">
+      ملاحظة: وحدتين كحد اقصى فقط 
+      <strong>داخل وخارج الميناء </strong>
+      بإسم <strong>(سهم)</strong>.
+    </p>
+  </div>
+
+  <div class="guide-box">
+    <h3>من رتبة ملازم إلى نقيب</h3>
+    <p>
+      المسمى الميداني <strong>(صقر)</strong><br>
+      مثال: <strong>صقر 1 | H-100</strong>
+    </p>
+    <p class="note">
+      ملاحظة: المسمى الميداني لهذه الرتب
+      <strong>موحد داخل وخارج الميناء</strong>
+      بإسم <strong>(صقر)</strong>.
+    </p>
+  </div>
+
+  <div class="guide-box">
+    <h3>من رتبة رائد إلى عميد</h3>
+    <p>
+      المسمى الميداني <strong>(برق)</strong><br>
+      مثال: <strong>برق 1 | H-050</strong>
+    </p>
+    <p class="note">
+      ملاحظة: المسمى الميداني لهذه الرتب
+      <strong>موحد داخل وخارج الميناء</strong>
+      بإسم <strong>(برق)</strong>.
+    </p>
+  </div>
+</section>
+
+<section class="guide-section">
+  <h2>المطاردات</h2>
+
+  <div class="guide-box">
+    <h3>طريقة المطاردات</h3>
+    <ul>
+      <li>يجب التعميم على <strong>نوع المركبة</strong> + <strong>التهمة</strong>.</li>
+      <li>يجب التواصل مع الهارب عبر المكبر عن طريق <strong>عضلة B</strong> لاحتمال تسليم نفسه.</li>
+      <li>يجب ترك <strong>مسافة آمنة</strong> أثناء المطاردة.</li>
+      <li>عدد مركبات المطاردة <strong>3 كحد أقصى</strong> في المطاردة.</li>
+      <li>يمكن تفجير الكفرات <strong>بعد وضع خطة</strong>.</li>
+      <li>يمكنك إقفال الطريق لردع الهارب.</li>
+    </ul>
+  </div>
+
+  <div class="guide-box danger">
+    <h3>ممنوعات المطاردة</h3>
+    <ol>
+      <li><strong>يمنع التصديم</strong> بأي طريقة كانت داخل وخارج الميناء.</li>
+      <li>
+        <strong>يمنع الإسقاط الفوري</strong> إلا إذا كان الشخص تسبب في
+        <strong>حالة جنائية</strong> وهرب من الموقع.
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="guide-section">
+  <h2>الانضباط العسكري</h2>
+
+  <div class="guide-box">
+    <ol>
+      <li>
+        الانضباط العسكري يكون عبر <strong>الاحترام المتبادل مع المواطنين</strong>
+        وتأدية الواجب في مساعدة المواطن وردع المخالف، ويتمثل كذلك في:
+        <ul>
+          <li>تأدية المهام على أكمل وجه</li>
+          <li>التحلي بالشخصية المهيبة للعسكري</li>
+        </ul>
+      </li>
+
+      <li>
+        التعامل مع <strong>البلاغات باحترافية</strong> وهدوء وتنظيم.
+      </li>
+
+      <li>
+        <strong>تمثيل الدور بشكل ممتاز</strong> أمام الجميع داخل الميناء وخارجه.
+      </li>
+    </ol>
+  </div>
+
+  <div class="guide-box">
+    <h3>التعامل مع الضباط</h3>
+
+    <ul>
+      <li>
+        التحية <strong>بروتوكول عسكري</strong> متبع للضباط.
+      </li>
+
+      <li>
+        يمنع صرف التحية في الميدان، وتكون فقط أثناء:
+        <ul>
+          <li>اللقاءات الرسمية</li>
+          <li>الاصطفاف العسكري</li>
+          <li>داخل مراكز العمل</li>
+        </ul>
+      </li>
+
+      <li>
+        يجب على الفرد <strong>إطاعة أوامر الضباط</strong> على أكمل وجه.
+      </li>
+
+      <li>
+        في حال إساءة الضابط يتم <strong>رفع تكت</strong> مع حفظ كامل الأدلة
+        (تصوير).
+      </li>
+
+      <li>
+        في حال أخطاء الفرد يحق للضابط <strong>مجازاته</strong>.
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="guide-section">
+  <h2>الجزاء العسكري</h2>
+
+  <div class="guide-box">
+    <h3>أسباب الجزاء العسكري</h3>
+
+    <ol>
+      <li>
+        أي مخالفة للتعاميم والقوانين العامة، ويشمل ذلك:
+        <strong>قوانين الدورات والجدول الرئيسي</strong>.
+      </li>
+
+      <li>
+        <strong>التهرب الوظيفي</strong> وعدم المباشرة في المهام.
+      </li>
+
+      <li>
+        عدم الالتزام في <strong>بروتوكولات الراديو</strong>.
+      </li>
+
+      <li>
+        <strong>ذكر موقع الممنوعات</strong> أو الدلالة عليها.
+      </li>
+
+      <li>
+        عدم الالتزام بـ <strong>أكواد الخريطة</strong>.
+      </li>
+
+      <li>
+        <strong>الترصد للمواطنين</strong> عند أماكن بيع الممنوعات.
+      </li>
+
+      <li>
+        الأسلوب السيء و<strong>عدم الاحترام</strong> في التعامل.
+      </li>
+
+      <li>
+        <strong>عدم الجدية في العمل</strong> أو التهاون في الأداء.
+      </li>
+
+      <li>
+        عدم الانصياع لأوامر <strong>العمليات أو الرتب العليا</strong>.
+      </li>
+
+      <li>
+        <strong>التعديل على اللبس العسكري</strong> بدون تصريح.
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="guide-section">
+  <h2>العهدة العسكرية</h2>
+
+  <div class="guide-box">
+    <p>
+      يجب الحفاظ على <strong>العهدة العسكرية</strong> من لحظة دخولك القطاع
+      وحتى تسليمها رسميًا في حال <strong>الاستقالة أو الفصل</strong>.
+    </p>
+
+    <p><strong>وتتكون العهدة من:</strong></p>
+    <ul>
+      <li>المسدس</li>
+      <li>الشوزن (عريف)</li>
+      <li>الرشاش الكاربون (ملازم)</li>
+      <li>الصاعق</li>
+      <li>مكبر الصوت (عريف)</li>
+      <li>المطاعة</li>
+      <li>الكشاف</li>
+      <li>الفلير</li>
+      <li>رذاذ الفلفل</li>
+      <li>الطفاية</li>
+    </ul>
+  </div>
+
+  <div class="guide-box">
+    <h3>تسليم العهدة</h3>
+    <ul>
+      <li>
+        بعد <strong>قبول الإجازة</strong> يتم تسليم العهدة العسكرية بالكامل
+        إلى <strong>الشرطة العسكرية</strong>.
+      </li>
+      <li>
+        بعد <strong>قبول الاستقالة</strong> يتم تسليم العهدة العسكرية بالكامل
+        إلى <strong>المسؤول عن الاستقالات</strong>.
+      </li>
+    </ul>
+  </div>
+
+  <div class="guide-box warning-box">
+    <h3>تنبيهات هامة</h3>
+    <ul>
+      <li>
+        يمنع منعًا باتًا <strong>إهمال العهدة العسكرية</strong> ويجب الانتباه لها
+        حتى خروجك من قطاع أمن المنشآت.
+      </li>
+      <li>
+        في حال إهمال العهدة العسكرية تعرض نفسك
+        <strong>للمحاسبة</strong>.
+      </li>
+      <li>
+        جميع <strong>غرف السلاح مغلقة</strong> ولا يتم فتحها إلا من قبل
+        <strong>ضباط أمن المنشآت</strong>.
+      </li>
+    </ul>
+  </div>
+
+</section>
+
+<!-- ===== الخرائط ===== -->
+<section class="guide-section">
+
+  <h2>الخريطة الموحدة</h2>
+
+  <div class="guide-box">
+<img src="map2.png" class="map-img" onclick="openMap(this)">
+  </div>
+
+  <h2>خريطة الميناء</h2>
+
+  <div class="guide-box">
+<img src="map1.png" class="map-img" onclick="openMap(this)">
+  </div>
+
+</section>
+
+
+<div class="footer-space"></div>
+
+<script>
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let w, h;
+
+function resize() {
+  w = canvas.width = window.innerWidth;
+  h = canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resize);
+resize();
+
+const particles = Array.from({ length: 90 }, () => ({
+  x: Math.random() * w,
+  y: Math.random() * h,
+  r: Math.random() * 1.2 + 0.4,
+  vx: (Math.random() - 0.5) * 0.15,
+  vy: (Math.random() - 0.5) * 0.15,
+  o: Math.random() * 0.6 + 0.2
+}));
+
+function draw() {
+  ctx.clearRect(0, 0, w, h);
+  particles.forEach(p => {
+    p.x += p.vx;
+    p.y += p.vy;
+    if (p.x < 0 || p.x > w) p.vx *= -1;
+    if (p.y < 0 || p.y > h) p.vy *= -1;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255,255,255,${p.o})`;
+    ctx.fill();
+  });
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
+
+<!-- نافذة عرض الصورة -->
+<div id="mapViewer" class="map-viewer" onclick="closeMap()">
+  <span class="map-close">✕</span>
+  <img id="mapViewerImg">
+</div>
+
+<script>
+function openMap(img){
+  const viewer = document.getElementById("mapViewer");
+  const viewerImg = document.getElementById("mapViewerImg");
+  viewerImg.src = img.src;
+  viewer.style.display = "flex";
+}
+
+function closeMap(){
+  document.getElementById("mapViewer").style.display = "none";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <!-- تحسينات أمنية -->
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="X-Frame-Options" content="DENY">
+<meta http-equiv="Referrer-Policy" content="no-referrer">
+<meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>قيادة أمن المنشآت</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        repeating-linear-gradient(to right, rgba(255,255,255,0.04) 0, rgba(255,255,255,0.04) 1px, transparent 1px, transparent 60px),
+        repeating-linear-gradient(to bottom, rgba(255,255,255,0.04) 0, rgba(255,255,255,0.04) 1px, transparent 1px, transparent 60px),
+        radial-gradient(circle at top right, #1b5e20, #0d3b26 60%, #071f17);
+      color: #fff;
+      overflow-x: hidden;
+      animation: gradientBG 18s ease infinite;
+    }
+
+    @keyframes gradientBG {
+      0% { filter: brightness(0.95); }
+      50% { filter: brightness(1.05); }
+      100% { filter: brightness(0.95); }
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.35), rgba(0,0,0,0.55));
+      z-index: 0;
+    }
+
+    #particles {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* زر الرجوع */
+.back-btn {
+  position: fixed;
+  top: 22px;
+  right: 22px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border: 2px solid rgba(255,255,255,0.85);
+  border-radius: 14px;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,0.12),
+    rgba(255,255,255,0.02)
+  );
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  transition: all 0.35s ease;
+  z-index: 10;
+}
+
+/* Hover */
+.back-btn:hover {
+  background: rgba(255,255,255,0.18);
+  transform: translateY(-3px);
+  box-shadow: 0 14px 36px rgba(0,0,0,0.45);
+}
+
+/* تأثير ضغط */
+.back-btn:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+
+    /* المحتوى */
+    .content {
+      position: relative;
+      z-index: 1;
+      padding: 120px 20px 60px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      margin-bottom: 50px;
+      font-weight: 800;
+    }
+
+    /* القيادات */
+    .leaders {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .leader-card {
+      padding: 24px 20px;
+      border-radius: 18px;
+      border: 2px solid rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(8px);
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    .leader-card:hover {
+      transform: translateY(-6px);
+      background: rgba(255,255,255,0.1);
+    }
+
+    .leader-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      opacity: 0.9;
+    }
+
+    .leader-card p {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .leaders-group {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.group-title {
+  margin: 60px 0 30px;
+  font-size: 1.6rem;
+  font-weight: 800;
+  text-align: center;
+  position: relative;
+}
+
+.group-title::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 3px;
+  margin: 14px auto 0;
+  background: rgba(255,255,255,0.6);
+  border-radius: 10px;
+}
+
+.main-logo {
+  width: 280px;   /* عدّل الرقم لو تبي أصغر أو أكبر */
+  max-width: 90%;
+  height: auto;
+}
+
+
+@keyframes logoFloat {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-6px); }
+  100% { transform: translateY(0); }
+}
+
+  </style>
+</head>
+
+<body>
+
+  <a href="index.html" class="back-btn">← رجوع</a>
+
+  <canvas id="particles"></canvas>
+  <div class="overlay"></div>
+
+  <main class="content">
+    <img src="امن المنشات متحرك.gif" alt="شعار" class="main-logo">
+    <h1>قيادة قوات أمن المنشآت</h1>
+
+<section class="leaders-group">
+
+  <h2 class="group-title">القيادة العليا</h2>
+  <div class="leaders">
+    <div class="leader-card">
+      <h3>قائد أمن المنشآت</h3>
+      <p>سلطان الهاجري</p>
+      <p>H-001</p>
+    </div>
+
+    <div class="leader-card">
+      <h3>نائب قائد أمن المنشآت</h3>
+      <p>أحمد عبدالله</p>
+      <p>H-002</p>
+    </div>
+  </div>
+
+  <h2 class="group-title"></h2>
+  <div class="leaders">
+    <div class="leader-card">
+      <h3>مساعد قائد أمن المنشآت</h3>
+      <p>ليث الشمري</p>
+      <p>H-003</p>
+    </div>
+
+    <div class="leader-card">
+      <h3>مساعد قائد أمن المنشآت</h3>
+      <p>نواف الظفيري</p>
+      <p>H-004</p>
+    </div>
+  </div>
+
+  <h2 class="group-title"></h2>
+  <div class="leaders">
+    <div class="leader-card">
+      <h3>نائب مساعد قائد أمن المنشآت</h3>
+      <p>سهم الشمري</p>
+      <p>H-005</p>
+    </div>
+
+    <div class="leader-card">
+      <h3>نائب مساعد قائد أمن المنشآت</h3>
+      <p>سعود الحربي</p>
+      <p>H-006</p>
+    </div>
+
+    <div class="leader-card">
+      <h3>نائب مساعد قائد أمن المنشآت</h3>
+      <p>عبدالله الدغيلبي</p>
+      <p>H-007</p>
+    </div>
+  </div>
+
+</section>
+
+  </main>
+
+  <script>
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+
+    let w, h;
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    const particles = Array.from({ length: 80 }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: Math.random() * 1.2 + 0.4,
+      vx: (Math.random() - 0.5) * 0.15,
+      vy: (Math.random() - 0.5) * 0.15,
+      o: Math.random() * 0.6 + 0.2
+    }));
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0 || p.x > w) p.vx *= -1;
+        if (p.y < 0 || p.y > h) p.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255,255,255,${p.o})`;
+        ctx.fill();
+      });
+
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+
+          if (dist < 140) {
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.strokeStyle = `rgba(255,255,255,${(1 - dist / 140) * 0.25})`;
+            ctx.lineWidth = 0.6;
+            ctx.stroke();
+          }
+        }
+      }
+
+      requestAnimationFrame(draw);
+    }
+    draw();
+  </script>
+
+</body>
+</html>
